@@ -21,6 +21,6 @@ def create_user(user_data: UserCreate, db: SessionLocal = Depends(get_db)):
 
     db.add(new_user)
     db.commit()
-    db.refresh()
+    db.refresh(new_user)
 
     return new_user
